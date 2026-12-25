@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#101827" />
+  <title>FLOWSTATE — Freeride</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div class="vignette"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Flowstate home"><span class="brand-mark">F</span><span>FLOW<span class="brand-light">STATE</span><small>FREERIDE SIMULATOR</small></span></a>
+    <div class="session"><i></i> FREE ROAM <span class="divider">/</span> GOLDEN HOUR</div>
+    <button class="icon-button" id="settingsBtn" aria-label="Settings"><span>⚙</span></button>
+  </header>
+  <main class="hud">
+    <section class="ride-card">
+      <div class="eyebrow"><span class="live-dot"></span> RIDING SPOT <span class="eyebrow-line"></span></div>
+      <div class="spot-title">THE<br><em>YARD</em></div>
+      <div class="spot-sub">SOUTH DISTRICT <span>·</span> EST. 1998</div>
+      <div class="ride-stats"><div><strong id="speed">0</strong><small>KM/H</small></div><div class="stat-sep"></div><div><strong id="airtime">0.0</strong><small>AIRTIME</small></div></div>
+    </section>
+    <div class="trick-toast" id="trickToast"><span class="toast-label">CLEAN LANDING</span><strong id="trickName">NICE ONE</strong><small id="scoreText">+250</small></div>
+    <button class="bail-toast" id="bailToast">BAILED <span>·</span> TAP RESTART</button>
+    <section class="combo" id="combo"><span>SESSION SCORE</span><strong id="score">000000</strong><small id="comboText">KEEP IT FLOWING</small></section>
+  </main>
+  <div class="spot-label"><span class="pin">✳</span><span id="spotLabel">THE YARD</span></div>
+  <div class="crosshair"><span></span></div>
+  <div class="controls-hint" id="desktopHint"><kbd>W A S D</kbd> RIDE <b>·</b> <kbd>SPACE</kbd> HOP <b>·</b> <kbd>Q / E</kbd> TRICKS <b>·</b> <kbd>R</kbd> RESET</div>
+  <footer class="bottom-bar">
+    <button id="mapBtn" class="pill-button"><span class="map-glyph">▦</span> MAP <b>M</b></button>
+    <div class="location"><span class="compass">N</span><span id="coords">34° 02′ N&nbsp; 118° 28′ W</span></div>
+    <button id="cameraBtn" class="pill-button"><span class="camera-glyph">◉</span> CAMERA <b>C</b></button>
+  </footer>
+  <div class="mobile-controls" id="mobileControls">
+    <div class="joystick" id="joystick"><div class="joy-ring"><div class="joy-knob"></div></div><span>STEER</span></div>
+    <div class="mobile-right">
+      <button class="touch-btn trick-btn" data-action="trickLeft"><span>↶</span><small>BAR</small></button>
+      <button class="touch-btn trick-btn" data-action="trickRight"><span>↷</span><small>TAIL</small></button>
+      <button class="touch-btn hop-btn" data-action="hop"><span>↑</span><small>HOP</small></button>
+      <button class="touch-btn brake-btn" data-action="brake"><span>◼</span><small>BRAKE</small></button>
+      <button class="touch-btn reset-btn" data-action="reset"><span>↻</span><small>RESET</small></button>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="settingsModal">
+    <section class="modal">
+      <button class="close-modal" id="closeSettings">×</button><span class="eyebrow">RIDE YOUR WAY</span><h2>SESSION<br><em>SETTINGS</em></h2>
+      <label>RIDER <select id="riderSelect"><option value="coral">Coral / Cream</option><option value="mint">Mint / Charcoal</option><option value="blue">Electric / Navy</option></select></label>
+      <label>SCOOTER DECK <select id="deckSelect"><option value="silver">Raw alloy</option><option value="gold">Champagne</option><option value="black">Midnight</option></select></label>
+      <label>CAMERA DISTANCE <input id="cameraRange" type="range" min="5" max="11" value="7"></label>
+      <p>Find your line. Link tricks. Make the spot yours.</p><button id="resumeBtn" class="resume-btn">BACK TO THE SESSION <span>↗</span></button>
+    </section>
+  </div>
+  <div class="map-overlay" id="mapOverlay"><button id="closeMap">×</button><div class="map-title">THE YARD <small>SPOT MAP · SOUTH DISTRICT</small></div><div class="map-canvas"><span class="map-road"></span><span class="map-park">THE YARD</span><span class="map-bowl">BOWL</span><span class="map-ramp">↑</span><i class="map-player"></i><span class="map-north">N ↑</span></div><small class="map-foot">YOU CAN RIDE ANYWHERE · NO SET LINES</small></div>
+  <div class="intro" id="intro"><div class="intro-card"><div class="intro-logo">F<span>/</span>S</div><span class="eyebrow">SOUTH DISTRICT · LOS ANGELES</span><h1>FIND YOUR<br><em>OWN LINE.</em></h1><p>Free roam. No pressure. Just you, your scooter, and the spot.</p><button id="dropIn">DROP IN <span>↗</span></button><div class="intro-foot">WASD TO RIDE <i>·</i> SPACE TO HOP <i>·</i> Q / E TO TRICK</div></div></div>
+  <div class="loading" id="loading"><span class="loader-mark">F/</span><span>BUILDING THE SPOT</span><div class="load-line"><i></i></div></div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
