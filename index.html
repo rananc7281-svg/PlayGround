@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#111815" />
+  <title>SCOOTER LIFE — Ride your own line</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game-canvas" aria-label="SCOOTER LIFE 3D skatepark game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Scooter Life home"><span class="brand-mark">S</span><span>SCOOTER<span class="brand-life"> LIFE</span><small>RIDE YOUR OWN LINE</small></span></a>
+      <div class="location"><span class="live-dot"></span><span id="location-label">COVE SKATEPARK</span><i>•</i><span>FREE ROAM</span></div>
+      <div class="top-actions"><button class="icon-btn" id="sound-toggle" title="Toggle sound">♫</button><button class="icon-btn" id="settings-open" title="Settings">⚙</button><button class="pause-btn" id="pause-btn">Ⅱ <span>PAUSE</span></button></div>
+    </header>
+    <section class="hud">
+      <div class="ride-stats"><div class="speed"><strong id="speed-readout">00</strong><span>KM/H</span></div><div class="stat-divider"></div><div class="score-block"><span class="eyebrow">SESSION SCORE</span><strong id="score-readout">0</strong></div></div>
+      <div class="combo-toast" id="combo-toast"><span class="combo-label">COMBO</span><strong id="combo-readout">0</strong><span class="combo-multiplier" id="multiplier">×1.0</span></div>
+      <div class="ride-state"><span class="state-dot"></span><span id="state-readout">ROLL OUT</span><small id="surface-readout">CONCRETE · DRY</small></div>
+    </section>
+    <div class="trick-callout" id="trick-callout"><span>✦</span><strong id="trick-name">TAILWHIP</strong><small id="trick-points">+250</small></div>
+    <div class="center-message" id="center-message"><strong>BAIL!</strong><span>Shake it off — find your line</span></div>
+    <div class="crosshair" id="crosshair"></div>
+    <aside class="minimap-wrap"><div class="minimap-title">COVE <span>01</span></div><canvas id="minimap" width="176" height="126"></canvas><div class="map-coords"><span>●</span> PARK MAP <b>N</b></div></aside>
+    <footer class="bottom-hud">
+      <div class="session-pill"><span class="session-icon">◉</span><span><b>FREE ROAM</b><small>NO RULES. JUST RIDE.</small></span><button id="mode-open" aria-label="Change mode">⌄</button></div>
+      <div class="control-hint" id="control-hint"><span>W A S D</span> MOVE <i>·</i> <span>SPACE</span> POP <i>·</i> <span>J</span> WHIP <i>·</i> <span>K</span> SPIN</div>
+      <button class="reset-btn" id="reset-btn">↻ <span>RESET LINE</span></button>
+    </footer>
+    <div class="touch-controls" id="touch-controls">
+      <div class="left-controls"><div class="joystick" id="joystick"><div class="joy-ring"><span class="joy-arrow up">⌃</span><span class="joy-arrow left">‹</span><span class="joy-arrow right">›</span><span class="joy-arrow down">⌄</span><div class="joy-knob"></div></div></div><button class="touch-camera" id="camera-touch">◉<small>CAM</small></button></div>
+      <div class="right-controls"><button class="touch-btn brake-btn" data-action="brake"><span>■</span><small>BRAKE</small></button><button class="touch-btn" data-action="grab"><span>✦</span><small>GRAB</small></button><button class="touch-btn spin-btn" data-action="spin"><span>↻</span><small>SPIN</small></button><button class="touch-btn trick-btn" data-action="barspin"><span>⟳</span><small>BAR</small></button><button class="touch-btn trick-btn" data-action="tailwhip"><span>⤿</span><small>WHIP</small></button><button class="touch-btn jump-btn" data-action="jump"><span>↑</span><small>JUMP</small></button><button class="touch-btn grind-btn" data-action="grind"><span>━</span><small>GRIND</small></button></div>
+    </div>
+    <div class="overlay hidden" id="overlay">
+      <div class="panel"><button class="close-panel" id="panel-close">×</button><div class="panel-kicker">SCOOTER LIFE / <span id="panel-kicker">SESSION</span></div><h1 id="panel-title">TAKE THE<br><em>LONG WAY.</em></h1><p id="panel-description">No timer. No pressure. Just you, your scooter, and a whole park to get lost in.</p><div id="panel-content"></div><div class="panel-footer"><span>◉ &nbsp; COVE SKATEPARK · EST. 2024</span><span>V 1.0.4</span></div></div>
+    </div>
+    <div class="toast" id="toast"></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
